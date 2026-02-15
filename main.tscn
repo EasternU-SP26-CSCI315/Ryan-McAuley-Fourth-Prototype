@@ -1,0 +1,167 @@
+[gd_scene load_steps=17 format=3 uid="uid://ittcadmyqm8"]
+
+[ext_resource type="Script" uid="uid://bxm6v1dit5w7v" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Script" uid="uid://c688nq8fsmev7" path="res://story_scripts/story_node.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://cgyk67vv44138" path="res://story_scripts/choice.gd" id="2_0xm2m"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7dm0k"]
+font_size = 32
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Resource" id="Resource_h2yge"]
+script = ExtResource("2_0xm2m")
+label = "Break into Eastern University"
+go_to = NodePath("at__eastern")
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_1bvp3"]
+script = ExtResource("2_0xm2m")
+label = "Break into the McAuley household"
+go_to = NodePath("../bed")
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_0xm2m"]
+script = ExtResource("2_0xm2m")
+label = "Wait for Ryan McAuley to arrive"
+go_to = NodePath("../../end_good")
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_lquwl"]
+script = ExtResource("2_0xm2m")
+label = "Kick the door down!"
+go_to = NodePath("../../Dragon")
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_272bh"]
+script = ExtResource("2_0xm2m")
+label = "Take the handmade one"
+go_to = NodePath("../end_bad")
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_7mycd"]
+script = ExtResource("2_0xm2m")
+label = "Take the giant one"
+go_to = NodePath("../end_worst")
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_5vw27"]
+script = ExtResource("2_0xm2m")
+label = "Go back and break into Eastern"
+go_to = NodePath("../start/at__eastern")
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_kek77"]
+script = ExtResource("2_0xm2m")
+label = "Break in anyway"
+go_to = NodePath("end_ok")
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_4c57u"]
+script = ExtResource("2_0xm2m")
+label = "Try Again"
+go_to = NodePath("../../start")
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_ycdy4"]
+script = ExtResource("2_0xm2m")
+label = "Restart"
+go_to = NodePath("../start")
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_efxa6"]
+script = ExtResource("2_0xm2m")
+label = "Try again"
+go_to = NodePath("../start")
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[sub_resource type="Resource" id="Resource_dg77c"]
+script = ExtResource("2_0xm2m")
+label = "Try Again"
+go_to = NodePath("../start")
+metadata/_custom_type_script = "uid://cgyk67vv44138"
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_h2yge")
+start_node = NodePath("Nodes/start")
+
+[node name="StoryTextLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 98.0
+offset_top = 29.0
+offset_right = -84.0
+offset_bottom = 244.0
+grow_horizontal = 2
+label_settings = SubResource("LabelSettings_7dm0k")
+autowrap_mode = 3
+
+[node name="ChoicesContainer" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(550, 0)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -275.0
+offset_top = -270.0
+offset_right = 275.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Nodes" type="Node" parent="."]
+unique_name_in_owner = true
+
+[node name="start" type="Node" parent="Nodes"]
+script = ExtResource("1_ig7tw")
+text = "You want to steal Ryan McAuley's Dragon Maid plushies! Since you know Ryan goes to Eastern University, do you want to break into his dorm or into his parents house?"
+choices = Array[ExtResource("2_0xm2m")]([SubResource("Resource_h2yge"), SubResource("Resource_1bvp3")])
+
+[node name="at__eastern" type="Node" parent="Nodes/start"]
+script = ExtResource("1_ig7tw")
+text = "You enter campus, and A student lets you into Ryan's residence hall!  You come to the door to his dorm, which is locked. What do you do now?"
+choices = Array[ExtResource("2_0xm2m")]([SubResource("Resource_0xm2m"), SubResource("Resource_lquwl")])
+
+[node name="Dragon" type="Node" parent="Nodes"]
+script = ExtResource("1_ig7tw")
+text = "You have broken into Ryan McAuley's dorm! there are two plushies on his bed. One is giant, and the other looks handmade. You must only take one, as Ryan arrives home soon"
+choices = Array[ExtResource("2_0xm2m")]([SubResource("Resource_272bh"), SubResource("Resource_7mycd")])
+
+[node name="bed" type="Node" parent="Nodes"]
+script = ExtResource("1_ig7tw")
+text = "You arrive at the McAuley household at 9 PM, and all the lights are off. However, you spot a luxury SUV and a pickup truck in the driveway! Do you still want to break in to his house?"
+choices = Array[ExtResource("2_0xm2m")]([SubResource("Resource_5vw27"), SubResource("Resource_kek77")])
+
+[node name="end_ok" type="Node" parent="Nodes/bed"]
+script = ExtResource("1_ig7tw")
+text = "You enter the McAuley household, and get beaten up by Ryan's father Paul before both you and Paul get arrested! Guess crime doesn't pay!
+TRY AGAIN"
+choices = Array[ExtResource("2_0xm2m")]([SubResource("Resource_4c57u")])
+
+[node name="end_good" type="Node" parent="Nodes"]
+script = ExtResource("1_ig7tw")
+text = "When Ryan arrived back to his dorm room, he saw you! You two immediately bonded over your shared interests in Hataune Miku and Miss Kobyayashi's Dragon Maid, and Ryan later gave you his giant Hatsune Miku plush!
+THE END!"
+choices = Array[ExtResource("2_0xm2m")]([SubResource("Resource_ycdy4")])
+
+[node name="end_worst" type="Node" parent="Nodes"]
+script = ExtResource("1_ig7tw")
+text = "Oh no! Ryan McAuley caught you stealing his life size Kanna plush, and you got arrested as a result! Guess crime doesn't pay! 
+TRY AGAIN"
+choices = Array[ExtResource("2_0xm2m")]([SubResource("Resource_efxa6")])
+
+[node name="end_bad" type="Node" parent="Nodes"]
+script = ExtResource("1_ig7tw")
+text = "You sucessfully drove away with Ryan's one of a kind Tohru plush that his mom made him! However, The police arrested you later that day, and Ryan got his Tohru back. Guess crime doesn't pay!
+TRY AGAIN"
+choices = Array[ExtResource("2_0xm2m")]([SubResource("Resource_dg77c")])
